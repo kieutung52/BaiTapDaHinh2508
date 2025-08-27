@@ -9,8 +9,7 @@ public class Shield extends SkillBase {
         this.setCoolDown(5);
     }
     @Override
-    public int useSkill() {
-        System.out.println("Nhan vat duoc cong " + this.def + " giap");
-        return def;
+    public void useSkill(Player caster) {
+        caster.setDef(def);
     }
 }

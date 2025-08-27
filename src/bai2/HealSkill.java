@@ -1,20 +1,16 @@
 package bai2;
 
-public class HealSkill extends SkillBase implements IHealable {
+public class HealSkill extends SkillBase {
 
     public HealSkill() {
         this.setNameSkill("Heal Skill");
         this.setManaCost(50);
         this.setCoolDown(30);
     }
-    @Override
-    public int Heal(int amountHeal) {
-        return amountHeal;
-    }
 
     @Override
-    public int useSkill() {
-        return this.Heal(100);
+    public void useSkill(Player caster) {
+        caster.Heal(100);
     }
     
 }

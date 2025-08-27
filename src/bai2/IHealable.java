@@ -1,5 +1,5 @@
 package bai2;
 
 public interface IHealable {
-    public int Heal(int amountHeal);
+    public void Heal(int amountHeal);
 }

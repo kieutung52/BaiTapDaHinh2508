@@ -12,7 +12,7 @@ public abstract class SkillBase {
         this.nameSkill = nameSkill;
     }
 
-    public abstract int useSkill();
+    public abstract void useSkill(Player caster);
 
     public void Info() {
         System.out.println("Thong tin skill " + this.nameSkill);

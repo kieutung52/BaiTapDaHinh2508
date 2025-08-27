@@ -1,6 +1,6 @@
 package bai2;
 
-public class Player {
+public class Player implements IHealable{
     private int hp;
     private int mana;
     private int def;
@@ -47,12 +47,7 @@ public class Player {
     }
 
     public void Attack() {
-        // SkillBase skill = new HealSkill();
-        if (skill instanceof Shield) {
-            this.def += this.skill.useSkill(); 
-        } else if (skill instanceof HealSkill) {
-            this.hp += this.skill.useSkill();
-        }
+        this.skill.useSkill(this);
         this.mana -= this.skill.getManaCost();
     }
 
@@ -88,5 +83,10 @@ public class Player {
     }
     public void setSkill(SkillBase skill) {
         this.skill = skill;
+    }
+
+    @Override
+    public void Heal(int amountHeal) {
+        this.hp += amountHeal;
     }
 }
